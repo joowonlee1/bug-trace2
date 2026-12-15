@@ -174,6 +174,7 @@ def show_window_buttons():
         st.button("❐" if is_max else "□", key="win_max_btn", help="최대화 / 원래 크기", on_click=toggle_window, args=("win_max",))
         # × 닫기: 프로그램을 닫듯이 첫 화면으로 돌아간다
         if st.button("×", key="win_close_btn", help="닫고 첫 화면으로"):
+            st.session_state["win_max"] = False   # 전원 버튼처럼 최대화도 끄고 나간다 → 다시 들어오면 원래 크기 모니터로
             st.switch_page("pages/home.py")
 
 
