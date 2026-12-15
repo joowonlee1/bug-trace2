@@ -23,16 +23,6 @@ import streamlit as st                       # 웹앱을 만드는 라이브러�
 # 즉 "common.py와 같은 폴더 안의 data/cases.json"을 가리킨다.
 DATA_PATH = Path(__file__).parent / "data" / "cases.json"
 
-# 사례 분류 목록 (오류 도감의 분류 버튼에 사용) — 탐구 순서: 정수 → 실수
-CATEGORIES = ["정수", "실수"]
-
-# 분류마다 붙일 아이콘 (Streamlit이 제공하는 Material 아이콘 이름)
-CATEGORY_ICONS = {
-    "전체": "layers",
-    "정수": "pin",
-    "실수": "percent",
-}
-
 # 원인 유형 이름과 설명 (딕셔너리: "이름": "설명") — 오류 도감 카드와 오류 비교실에서 사용
 CAUSE_TYPES = {
     "범위의 한계": "칸 수가 정해져 있어서 담을 수 있는 가장 큰 수와 가장 작은 수가 있다",
@@ -100,34 +90,6 @@ def case_label(case):
     """선택 상자나 버튼에 보여 줄 이름을 만든다. 예) BUG-001 · 정수 오버플로 · 언더플로"""
     # :03d → 숫자를 세 자리로 맞춘다. (1 → 001)
     return f"BUG-{case['id']:03d} · {case['title']}"
-
-
-# 공통 데이터 검색 로직: 각 페이지의 UI 코드와 독립적으로 동작한다.
-# 제목·기술·요약·증상·키워드 중 검색어가 포함된 사례만 반환한다.
-
-def search_cases(cases, keyword, category):
-    """검색어(keyword)와 분류(category)로 오류 목록을 걸러 낸다."""
-    # 앞뒤 공백을 지우고 소문자로 바꿔서 "IEEE"와 "ieee"를 같은 검색어로 본다.
-    keyword = keyword.strip().lower()
-    results = []
-
-    for case in cases:
-        # 조건 1) 분류: "전체"가 아니고 분류가 다르면 건너뛴다.
-        if category != "전체" and case["category"] != category:
-            continue
-
-        # 조건 2) 검색어: 제목, 쉬운 이름, 기술, 요약, 증상, 키워드, 용어 이름을 한 문장으로 합친 뒤 검색한다.
-        term_names = [term["term"] for term in case["terms"]]
-        searchable_text = " ".join(
-            [case["title"], case["nickname"], case["tech"], case["summary"], case["symptom"]]
-            + case["keywords"] + term_names
-        ).lower()
-
-        # 검색어가 비어 있으면 ""는 모든 글자 안에 있으므로 전부 통과한다.
-        if keyword in searchable_text:
-            results.append(case)
-
-    return results
 
 
 # -------------------------------------------------------------
