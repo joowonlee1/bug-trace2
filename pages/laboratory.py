@@ -601,7 +601,8 @@ def show_float_prediction():
         if st.button("계산 실행 · 정답 확인", key="float_prediction_reveal", type="primary", disabled=choice is None):
             st.session_state["float_prediction_shown"] = True
             st.session_state["float_prediction_answer"] = choice
-    if st.session_state.get("float_prediction_shown", False):
+    # 저장된 답이 지금 고른 답과 같을 때만 정답을 보여 준다 → 다른 실험·페이지에 다녀와서 선택이 지워졌는데 이전 정답만 남아 보이지 않게
+    if st.session_state.get("float_prediction_shown", False) and st.session_state.get("float_prediction_answer") == choice:
         answer = st.session_state.get("float_prediction_answer")
         if answer == options[1]:
             st.success("정확해요! Python에서는 0.30000000000000004로 표시돼요.")
