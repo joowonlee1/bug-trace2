@@ -193,6 +193,7 @@ def show_window_bar(english_name):
         with button_column:
             show_window_buttons()
     if st.session_state.get("support_surprise_open", False):
+        st.session_state["support_surprise_open"] = False   # 한 번 띄우면 바로 끈다 → ×나 바깥을 눌러 닫아도 다른 버튼을 누를 때 다시 뜨지 않는다
         show_support_surprise()
 
 
